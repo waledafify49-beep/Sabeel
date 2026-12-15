@@ -13,6 +13,7 @@
 - نص القرآن: مصحف حفص، مجمع الملك فهد، عبر Quranpedia.net (نسخة 2026-09-30). حدود الصفحات والأجزاء: quran-meta (MIT)
 - التفسير الميسر (مجمع الملك فهد)، من غير تعديل، عبر github.com/spa5k/tafsir_api المنقول من QUL (مورد 38). شروط QuranEnc.com لإعادة النشر: عدم التعديل، وذكر المصدر ورقم الإصدار، وعدم وضع إعلانات غير لائقة. راجع الإصدار معاهم قبل النشر
 - خط القرآن: KFGQPC HAFS Uthmanic Script إصدار 0.18، مستخدم بدون تعديل
+- التلاوات: بث مباشر من cdn.islamic.network (Al Quran Cloud)، مش متخزنة في المشروع، وحقوقها للقرّاء. راجع شروطهم: alquran.cloud/terms-and-conditions
 - الأذكار: حصن المسلم عبر github.com/rn0x/Adhkar-json (المستودع من غير رخصة مكتوبة)
 - المواقيت: adhan-js (MIT). خطوط Amiri و Noto Kufi Arabic (OFL)
 
