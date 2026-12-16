@@ -32,7 +32,8 @@ const hs=d=>hm(d).replace(/\s?[صم]$/,'');
 function now(){
   const T=times(),n=Date.now();let i=T.list.findIndex(p=>p.t>n),next=i<0?{...times(1).list[0],i:0}:{...T.list[i],i};
   const m=Math.max(1,Math.ceil((next.t-n)/6e4)),h=Math.floor(m/60),r=m%60;
-  return {T,next,left:h?ar(h)+':'+ar(String(r).padStart(2,'0')):ar(r)+(r>2&&r<11?' دقايق':' دقيقة'),unit:h?'ساعة':''};
+  const hw=h===1?'ساعة':h===2?'ساعتين':ar(h)+(h<11?' ساعات':' ساعة'),rw=r===1?'دقيقة':r===2?'دقيقتين':ar(r)+(r<11?' دقايق':' دقيقة');
+  return {T,next,left:'باقي '+(h?hw+(r?' و'+rw:''):rw),clock:'الساعة دلوقتي '+hm(new Date(n))};
 }
 
 /* ---------- البيانات ---------- */
@@ -81,7 +82,7 @@ function mosque(c,id){ // مركزه 178، والأرض عند 330
   <path d="M178 292v38M171 303h14M171 314h14" stroke="${c.ln}" stroke-width="1" opacity=".6"/><path d="M178 272v8" stroke="${c.st}" stroke-width=".8"/><path d="M175 280h6l1.500 5-4.500 4-4.500-4z" fill="${c.gl}"/><path d="M144 330l3-4h62l3 4z" fill="${c.st}"/>`}
 const palm=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-3 0Q-1-40 4-76l4 1Q4-38 4 0z"/>${[-168,-142,-118,-92,-62,-38,-12,12].map((r,i)=>`<path transform="translate(6-76) rotate(${r})" d="M0 0Q18-11 38 ${i%2?5:8}Q18-2 0 3z"/>`).join('')}</g>`;
 const defs=(c,id)=>`<linearGradient id="${id}s" x2="0" y2="1"><stop stop-color="${c.s[0]}"/><stop offset=".5" stop-color="${c.s[1]}"/><stop offset=".86" stop-color="${c.s[2]}"/></linearGradient><linearGradient id="${id}d"><stop stop-color="${c.st}"/><stop offset=".42" stop-color="${c.al}"/><stop offset="1" stop-color="${c.sh}"/></linearGradient><linearGradient id="${id}m"><stop stop-color="${c.st}"/><stop offset="1" stop-color="${c.sh}"/></linearGradient><linearGradient id="${id}b"><stop stop-color="${c.st}"/><stop offset=".55" stop-color="${c.al}"/><stop offset="1" stop-color="${c.sh}"/></linearGradient><linearGradient id="${id}w" x2="0" y2="1"><stop stop-color="${c.w[0]}"/><stop offset="1" stop-color="${c.w[1]}"/></linearGradient><radialGradient id="${id}g"><stop stop-color="#fff4d2" stop-opacity=".75"/><stop offset="1" stop-color="#fff4d2" stop-opacity="0"/></radialGradient><radialGradient id="${id}l"><stop stop-color="${c.gl}" stop-opacity=".6"/><stop offset="1" stop-color="${c.gl}" stop-opacity="0"/></radialGradient>`;
-function sky(x,n=Date.now(),vb='0 0 400 390'){
+function sky(x,n=Date.now(),vb='0 -36 400 426'){
   const L=x.T.list.map(p=>+p.t),sr=+x.T.sunrise,h=36e5,id='k'+(++sid);
   const ph=n<L[0]?0:n<sr+.4*h?1:n<L[2]?2:n<L[3]-.6*h?3:n<L[4]-.3*h?4:0,c=PAL[ph],lit=ph<2||ph>3;
   const day=n>sr&&n<L[3],q=day?(n-sr)/(L[3]-sr):0,cx=158-118*q,cy=262-Math.sin(Math.PI*q)*158;
@@ -107,14 +108,14 @@ R.home=()=>{
   const hij=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{timeZone:city()[3],day:'numeric',month:'long'}).format(new Date());
   const hr=+new Intl.DateTimeFormat('en-US',{timeZone:city()[3],hour:'numeric',hourCycle:'h23'}).format(new Date());
   const who=a.length?a[Math.floor(Date.now()/864e5)%a.length]:null,dn=k?k.j.filter(z=>z&&z.d).length:0;
-  return `<section class="hero">${sky(x)}<div class="hx"><div class="ht"><div><b>سبيل</b><span>${esc(city()[0])}، ${hij.replace(/هـ/,'').trim()} تقريبًا</span></div><button class="qb" data-go="qibla">القبلة</button><button class="ic" id="opt" aria-label="الإعدادات">${ic('opt')}</button></div><div class="hn"><span id="nn">باقي على ${x.next.n}</span><strong><span id="lf">${x.left}</span> <small id="lu">${x.unit}</small></strong></div></div></section>
+  return `<section class="hero">${sky(x)}<div class="hx"><div class="ht"><div><b>سبيل</b><span>${esc(city()[0])}، ${hij.replace(/هـ/,'').trim()} تقريبًا</span><span id="ck">${x.clock}</span></div><button class="qb" data-go="qibla">القبلة</button><button class="ic" id="opt" aria-label="الإعدادات">${ic('opt')}</button></div><div class="hn"><strong>${x.next.n} ${hm(x.next.t)}</strong><span id="lf">${x.left}</span></div></div></section>
   <section class="pt" id="pt" aria-label="مواقيت الصلاة">${pts(x)}</section>
   ${vhome()}
   <section class="sec"><h2>وردك النهارده</h2><p class="s">صفحة واحدة بتاخد دقيقتين. إنت واقف عند سورة ${Q.s[s][0]}، صفحة ${ar(p)}.</p><button class="b" data-go="page-${p}" data-w="1">كمّل القراءة</button></section>
   <section class="sec"><h2>${who?'دعوة لـ'+esc(who.n):'دعوة للوالدين'}</h2>${who?`<p class="am">${dua(who.g)}</p>`:`<p class="q" style="font-size:1.6rem">${PAR()}</p>`}<div class="row"><button class="g" data-go="ahbab">${who?'كل أحبابنا':'ضيف اسم حد غالي'}</button></div></section>
   <section class="sec"><div class="duo"><a href="#azkar-${hr<3||hr>19?2:0}">${hr<3||hr>19?'أذكار النوم':hr<12?'أذكار الصباح':'أذكار المساء'}</a><a href="#azkar-1">أذكار بعد الصلاة</a><a href="#kids">أدعية الأطفال</a><a href="#khatma">${k?`الختمة: ${ar(dn)} من ٣٠`:'ابدأ ختمة العيلة'}</a></div></section>`;
 };
-const pts=x=>x.T.list.map((p,i)=>`<div class="${i===x.next.i?'n':''}">${p.n}<b>${hs(p.t)}</b></div>`).join('');
+const pts=x=>x.T.list.map((p,i)=>`<div class="${i===x.next.i?'n':''}">${p.n}<b>${hs(i===x.next.i?x.next.t:p.t)}</b></div>`).join('');
 const PAR=()=>ayah(17,24).split(' ').slice(-5).join(' ');
 const dua=g=>g==='f'?'اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا، وَعَافِهَا، وَاعْفُ عَنْهَا، وَأَكْرِمْ نُزُلَهَا، وَوَسِّعْ مُدْخَلَهَا':'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ، وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ';
 
@@ -219,25 +220,32 @@ R.qibla=()=>{const b=qib(),s=sun(),mg=Math.round(m360(b-MAG[city()[0]])),d=m360(
   ${day?`<g transform="${at(s.az,66)}"><circle r="11" fill="#f2a51f"/>${Array.from({length:8},(_,i)=>`<path transform="rotate(${i*45})" d="M0-15v-5" stroke="#f2a51f" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>`:''}
   <g transform="rotate(${b} 150 150)"><path d="M150 150V62" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/><path d="M150 44l15 25h-30z" fill="var(--blue)"/></g><circle cx="150" cy="150" r="8" fill="var(--blue)"/>
   <g transform="${at(b,128)}"><g class="up"><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#14161c" stroke="var(--bg)" stroke-width="3"/><path d="M-15.500-6h31v5h-31z" fill="#e3b04b"/><path d="M3 5h7v10.500H3z" fill="#e3b04b"/></g></g></g></svg></div>
-  <p id="qs2" class="qm" role="status">${can?'':'الشمال فوق، والكعبة على اتجاه السهم.'}</p>
+  <p id="qs2" class="qm" role="status">${can?'':'الشمال فوق، والكعبة على اتجاه السهم. السهم المتحرك بيشتغل من أيقونة التطبيق، مش من هنا.'}</p>
   ${can?'<button class="b" id="qgo" style="width:100%;margin-bottom:14px">شغّل البوصلة</button>':''}
   ${day?`<div class="per"><h2>بالشمس دلوقتي</h2><p>${Math.abs(d)<8?'القبلة في نفس ناحية الشمس تقريبًا.':`اقف ووشك ناحية الشمس، ولف ${d>0?'يمين':'شمال'} حوالي ${deg(Math.abs(d))}. ${Math.abs(d)<60?'':Math.abs(d)<120?'يعني ربع لفة تقريبًا.':'يعني تقريبًا الشمس هتبقى ورا ضهرك.'}`}</p><p class="s">ما تبصش للشمس مباشرة.</p></div>`:''}
   <div class="per"><h2>ببوصلة موبايلك</h2><p>افتح تطبيق البوصلة، ولف لحد ما يقرا <b>${deg(mg)}</b>. وشك كده للقبلة.</p><p class="s">ابعد عن المعادن والعربية. لو مفعّل "الشمال الحقيقي" في إعدادات البوصلة، الرقم يبقى ${deg(b)}.</p></div>
   <p class="s">الاتجاه محسوب من وسط المدينة المختارة، وهو تقريبي. لو في مسجد قريب، امشي على قبلته.</p>`};
 let qoff=null;
-async function compass(btn){
-  if(qoff)qoff();const D0=window.DeviceOrientationEvent,msg=$('#qs2');
-  try{if(D0.requestPermission&&await D0.requestPermission()!=='granted'){msg.textContent='البوصلة محتاجة إذن الحركة. اقفل الصفحة وافتحها ووافق عليه.';return}}catch(e){msg.textContent='البوصلة مش شغالة هنا. استخدم الطريقة اللي تحت.';return}
-  const b=qib(),mg=MAG[city()[0]],ev='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';let seen=false,on=false,rot=0;
-  btn.hidden=true;msg.textContent='امسك الموبايل مفرود زي الطبق.';
-  const f=e=>{const h=typeof e.webkitCompassHeading==='number'?e.webkitCompassHeading:e.absolute&&e.alpha!=null?360-e.alpha:null,g=$('#qr');if(!g)return qoff();if(h==null||h<0)return;seen=true;
+// لازم يتنده جوه الضغطة نفسها، عشان الآيفون يقبل طلب الإذن
+const askMotion=()=>{const D0=window.DeviceOrientationEvent;if(!D0)return Promise.resolve('none');if(!D0.requestPermission)return Promise.resolve('granted');try{return D0.requestPermission().catch(()=>'error')}catch(e){return Promise.resolve('error')}};
+async function compass(asked){
+  const res=await asked;for(let i=0;i<20&&!$('#qr');i++)await new Promise(r=>setTimeout(r,50));
+  const msg=$('#qs2'),btn=$('#qgo');if(!msg||!btn)return;if(qoff)qoff();
+  if(res!=='granted'){btn.hidden=false;msg.textContent=res==='denied'?'الموبايل رافض إذن الحركة. اقفل التطبيق خالص وافتحه، ودوس القبلة، واختار "سماح".':res==='none'?'الجهاز ده مفيهوش بوصلة. استخدم الطريقة اللي تحت.':'دوس "شغّل البوصلة" ووافق على الإذن.';return}
+  const b=qib(),mg=MAG[city()[0]];let seen=false,any=false,on=false,rot=0,src='';
+  btn.hidden=true;msg.textContent='امسك الموبايل مفرود زي الطبق ولف ببطء.';
+  const f=e=>{const g=$('#qr');if(!g)return qoff&&qoff();any=any||e.alpha!=null;
+    // الآيفون بيبعت webkitCompassHeading، والأندرويد بيبعت قراءة مطلقة. بنختار حسب اللي يوصل فعلًا
+    const ios=typeof e.webkitCompassHeading==='number',h=ios?e.webkitCompassHeading:e.absolute===true&&e.alpha!=null?360-e.alpha:null;
+    if(h==null||!isFinite(h)||h<0||(src==='ios'&&!ios))return;if(ios)src='ios';seen=true;
     const t=m360(h+mg+((screen.orientation&&screen.orientation.angle)||0)),df=m360(b-t+180)-180;rot+=(m360(-t-rot+180)-180)*.35;
-    g.setAttribute('transform',`rotate(${rot} 150 150)`);g.querySelectorAll('.up').forEach(u=>u.setAttribute('transform',`rotate(${-rot})`));$('#qp').setAttribute('visibility','visible');
+    g.setAttribute('transform',`rotate(${rot.toFixed(2)} 150 150)`);g.querySelectorAll('.up').forEach(u=>u.setAttribute('transform',`rotate(${(-rot).toFixed(2)})`));$('#qp').setAttribute('visibility','visible');
     const ok=Math.abs(df)<(on?7:4);if(ok&&!on)try{navigator.vibrate&&navigator.vibrate(60)}catch(_){ }on=ok;msg.classList.toggle('ok',ok);
-    msg.textContent=ok?'إنت على القبلة':`لف ${df>0?'يمين':'شمال'} ${deg(Math.abs(df))}`;
-    if(e.webkitCompassAccuracy>25||e.webkitCompassAccuracy<0)msg.textContent='البوصلة مش دقيقة. حرّك الموبايل على شكل رقم 8.'};
-  addEventListener(ev,f);const t=setTimeout(()=>{if(!seen&&$('#qr')){qoff();msg.textContent='الموبايل ده ما بعتش قراءة بوصلة. استخدم الطريقة اللي تحت.'}},3000);
-  qoff=()=>{removeEventListener(ev,f);clearTimeout(t);qoff=null};
+    const poor=ios&&(e.webkitCompassAccuracy<0||e.webkitCompassAccuracy>25);
+    msg.textContent=(ok?'إنت على القبلة':`لف ${df>0?'يمين':'شمال'} ${deg(Math.abs(df))}`)+(poor?'، بس البوصلة مش دقيقة: حرّك الموبايل على شكل رقم 8':'')};
+  addEventListener('deviceorientation',f);addEventListener('deviceorientationabsolute',f);
+  const t=setTimeout(()=>{if(seen||!$('#qr'))return;btn.hidden=false;msg.textContent=any?'حساس الحركة شغال، بس الموبايل مش بيبعت اتجاه الشمال. افتح الإعدادات، الخصوصية والأمن، خدمات الموقع، خدمات النظام، وشغّل "معايرة البوصلة".':'الموبايل ما بعتش أي قراءة. اقفل التطبيق خالص وافتحه، ودوس القبلة تاني.'},5000);
+  qoff=()=>{removeEventListener('deviceorientation',f);removeEventListener('deviceorientationabsolute',f);clearTimeout(t);qoff=null};
 }
 /* ---------- صوت الغاليين ---------- */
 // التسجيلات في IndexedDB على الموبايل نفسه. vo = {رقم الصلاة:{id,n}}
@@ -357,11 +365,12 @@ document.addEventListener('click',e=>{
   if(d.q){set('qari',d.q);D.close();if(cur)recite(cur);else toast('اتثبت الشيخ '+qari()[1]);return}
   if(t.id==='oq')return pickQari();
   if(t.id==='opt')return options();
+  if(d.go==='qibla'&&!framed)compass(askMotion());
   if(d.go){wird=!!d.w;jump=d.su?+d.su:-1;return go(d.go)}
   if(d.qt){qt=d.qt;return draw()}
   if(d.pg){if(wird)set('mark',+d.pg);location.replace('#page-'+d.pg);return}
   if(t.id==='mk'){set('mark',+d.p);wird=true;t.textContent='مكانك محفوظ هنا';t.disabled=true;return}
-  if(t.id==='qgo')return compass(t);
+  if(t.id==='qgo')return compass(askMotion());
   if(d.vp)return ring(+d.vp);
   if(d.ve)return voiceForm(+d.ve);
   if(t.id==='va')return share('ممكن تسجّل لي رسالة صوتية قصيرة تفكّرني فيها بالصلاة؟\n\nمثلًا: "يلا يا حبيبي، العصر أذّن".\n\nهسمع صوتك كل يوم وقت الصلاة.');
@@ -382,7 +391,7 @@ V.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='af'){const n=$('#an').value.trim(),g=$('[data-g][aria-pressed=true]').dataset.g;if(n){set('ah',[...get('ah',[]),{n,g}]);draw();toast('اتضاف الاسم')}}});
 V.addEventListener('input',e=>{if(e.target.id==='qs')$('#ql').innerHTML=ql(e.target.value)});
 D.addEventListener('click',e=>{if(e.target===D)D.close()});
-let last='';setInterval(()=>{const l=$('#lf');if(!l||!Q)return;const x=now();if(last&&last!==x.next.n)draw();else{l.textContent=x.left;$('#lu').textContent=x.unit}last=x.next.n},5000);
+let last='';setInterval(()=>{const l=$('#lf');if(!l||!Q)return;const x=now(),k=x.next.n+ +x.next.t;if(last&&last!==k)draw();else{l.textContent=x.left;$('#ck').textContent=x.clock}last=k},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Q&&$('#lf'))draw()});
 if(P.App)P.App.addListener('backButton',()=>{if(G.open)G.close();else if(D.open)D.close();else if((location.hash||'#home')==='#home')P.App.exitApp();else history.back()});
 big();
