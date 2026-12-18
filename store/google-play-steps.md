@@ -34,7 +34,7 @@
   - التلاوة بتيجي من cdn.islamic.network زي فتح أي موقع، ومفيش بيانات شخصية بتتبعت.
 - **Exact alarms** (لو سألك): التطبيق بيستخدم المنبّه الدقيق عشان تنبيهات مواقيت الصلاة في وقتها بالظبط، والمستخدم هو اللي بيفعّلها.
 - **Government app:** No. **Financial features:** None. **Health:** None. **News app:** No.
-- **Contact details:** إيميل للتواصل بيظهر للناس في صفحة المتجر، واكتبه كمان في آخر سياسة الخصوصية.
+- **Contact details:** الإيميل waledafify49@gmail.com، وهو مكتوب كمان في آخر سياسة الخصوصية.
 
 ## 5. بعد الـ14 يوم
 - **Publishing overview > Apply for production**، وجاوب أسئلة الاختبار، وبعد الموافقة ارفع نفس الإصدار للـ Production.

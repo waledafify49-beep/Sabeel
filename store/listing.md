@@ -49,5 +49,6 @@ No accounts and no tracking. If it helps you, please pray for mercy for my paren
 - **نوع التطبيق:** App، **مجاني:** أيوه
 - **التصنيف:** Lifestyle
 - **إعلانات:** لا
-- **سياسة الخصوصية:** https://waledafify49-beep.github.io/sabeel/privacy.html (بعد ما تكتب إيميل التواصل فيها)
+- **سياسة الخصوصية:** https://waledafify49-beep.github.io/sabeel/privacy.html
+- **إيميل التواصل:** waledafify49@gmail.com
 - **الصور:** icon-512.png (الأيقونة 512×512)، feature-1024x500.png (صورة الواجهة)، screenshot-1 لحد 6 (صور الشاشة 1080×1920، المطلوب من 2 لـ 8)
