@@ -108,7 +108,7 @@ R.home=()=>{
   const hij=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{timeZone:city()[3],day:'numeric',month:'long'}).format(new Date());
   const hr=+new Intl.DateTimeFormat('en-US',{timeZone:city()[3],hour:'numeric',hourCycle:'h23'}).format(new Date());
   const who=a.length?a[Math.floor(Date.now()/864e5)%a.length]:null,dn=k?k.j.filter(z=>z&&z.d).length:0;
-  return `<section class="hero">${sky(x)}<div class="hx"><div class="ht"><div><b>سبيل</b><span>${esc(city()[0])}، ${hij.replace(/هـ/,'').trim()} تقريبًا</span><span id="ck">${x.clock}</span></div><button class="qb" data-go="qibla">القبلة</button><button class="ic" id="opt" aria-label="الإعدادات">${ic('opt')}</button></div><div class="hn"><strong>${x.next.n} ${hm(x.next.t)}</strong><span id="lf">${x.left}</span></div></div></section>
+  return `<section class="hero">${sky(x)}<div class="hx"><div class="ht"><div><b>إيلاف</b><span>${esc(city()[0])}، ${hij.replace(/هـ/,'').trim()} تقريبًا</span><span id="ck">${x.clock}</span></div><button class="qb" data-go="qibla">القبلة</button><button class="ic" id="opt" aria-label="الإعدادات">${ic('opt')}</button></div><div class="hn"><strong>${x.next.n} ${hm(x.next.t)}</strong><span id="lf">${x.left}</span></div></div></section>
   <section class="pt" id="pt" aria-label="مواقيت الصلاة">${pts(x)}</section>
   ${vhome()}
   <section class="sec"><h2>وردك النهارده</h2><p class="s">صفحة واحدة بتاخد دقيقتين. إنت واقف عند سورة ${Q.s[s][0]}، صفحة ${ar(p)}.</p><button class="b" data-go="page-${p}" data-w="1">كمّل القراءة</button></section>
@@ -171,7 +171,7 @@ function recite(id,keep){
   const p=pageOf(id);if(location.hash!=='#page-'+p)location.replace('#page-'+p);
   qa.src=recUrl(id,qb);const r=qa.play();if(r)r.catch(e=>{if(e.name==='NotAllowedError'){qs='';player()}});
   mark(id);player();const e=$(`[data-ay="${id}"]`);if(e){const b=e.getBoundingClientRect();if(b.top<60||b.bottom>innerHeight-260)e.scrollIntoView({block:b.height>innerHeight-340?'start':'center',behavior:'smooth'})}
-  if('mediaSession' in navigator&&window.MediaMetadata){const s=surahAt(id);navigator.mediaSession.metadata=new MediaMetadata({title:`سورة ${Q.s[s][0]}، آية ${ar(id-S0[s]+1)}`,artist:qari()[1],album:'سبيل'})}
+  if('mediaSession' in navigator&&window.MediaMetadata){const s=surahAt(id);navigator.mediaSession.metadata=new MediaMetadata({title:`سورة ${Q.s[s][0]}، آية ${ar(id-S0[s]+1)}`,artist:qari()[1],album:'إيلاف'})}
 }
 const hush=()=>{cur=0;qs='';qa.pause();qa.removeAttribute('src');qa.load();mark(0);player()};
 qa.onplaying=()=>{if(!cur)return;qs='on';player();if(get('cont',false)&&cur<6236)nx.src=recUrl(cur+1,qb)};
@@ -310,7 +310,7 @@ R.ahbab=()=>{const a=get('ah',[]);
 
 /* ---------- مشاركة ---------- */
 async function share(t){
-  if(APP_URL)t+='\n\nمن تطبيق سبيل: '+APP_URL;
+  if(APP_URL)t+='\n\nمن تطبيق إيلاف: '+APP_URL;
   if(native&&P.Share){try{await P.Share.share({text:t,dialogTitle:'ابعت'})}catch(e){}return}
   D.innerHTML=`<div class="f"><h2>ابعت الرسالة</h2><p style="white-space:pre-wrap;background:var(--card);border-radius:14px;padding:14px">${esc(t)}</p><div class="row"><a class="b" style="text-align:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">واتساب</a><button class="g" id="cp">انسخ</button><button class="g" data-x>اقفل</button></div></div>`;if(!D.open)D.showModal();D.scrollTop=0;
   $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);D.close();toast('اتنسخت')}catch(e){toast('حدد النص وانسخه')}};

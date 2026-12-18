@@ -1,0 +1,30 @@
+name: Make upload key (once)
+# بيعمل مفتاح الرفع لجوجل بلاي مرة واحدة بس.
+# قبل ما تشغّله: ضيف سرّ اسمه KEYSTORE_PASSWORD في Settings > Secrets and variables > Actions.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      HAS_KEY: ${{ secrets.KEYSTORE_B64 != '' }}
+    steps:
+      - name: Check secrets
+        run: |
+          if [ "$HAS_KEY" = "true" ]; then echo "KEYSTORE_B64 موجود بالفعل، مش هعمل مفتاح جديد"; exit 1; fi
+          if [ ${#KEYSTORE_PASSWORD} -lt 8 ]; then echo "ضيف سرّ KEYSTORE_PASSWORD (8 حروف على الأقل) الأول"; exit 1; fi
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Make key
+        run: |
+          mkdir out
+          keytool -genkeypair -v -storetype PKCS12 -keystore out/ilaf-upload.jks -alias ilaf \
+            -keyalg RSA -keysize 4096 -validity 10000 \
+            -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
+            -dname "CN=Ilaf, O=Ilaf Waqf, C=EG"
+          base64 -w0 out/ilaf-upload.jks > out/KEYSTORE_B64.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: ilaf-upload-key, path: out/, retention-days: 1 }

@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "app.sabeel.waqf"
+    namespace = "app.ilaf.quran"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.sabeel.waqf"
+        applicationId "app.ilaf.quran"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
         versionName "1.0"
@@ -28,7 +28,7 @@ android {
             if (System.getenv("KEYSTORE_FILE")) {
                 storeFile file(System.getenv("KEYSTORE_FILE"))
                 storePassword System.getenv("KEYSTORE_PASSWORD")
-                keyAlias "sabeel"
+                keyAlias "ilaf"
                 keyPassword System.getenv("KEYSTORE_PASSWORD")
             }
         }

@@ -1,4 +1,4 @@
-package app.sabeel.waqf;
+package app.ilaf.quran;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

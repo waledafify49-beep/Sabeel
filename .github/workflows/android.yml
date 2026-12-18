@@ -22,7 +22,7 @@ jobs:
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: sabeel-test-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: ilaf-test-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
       - name: Google Play bundle
         if: env.KEYSTORE_B64 != ''
         working-directory: android
@@ -34,4 +34,4 @@ jobs:
           ./gradlew bundleRelease
       - uses: actions/upload-artifact@v4
         if: env.KEYSTORE_B64 != ''
-        with: { name: sabeel-google-play, path: android/app/build/outputs/bundle/release/app-release.aab }
+        with: { name: ilaf-google-play, path: android/app/build/outputs/bundle/release/app-release.aab }

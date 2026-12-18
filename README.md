@@ -1,4 +1,4 @@
-# سبيل
+# إيلاف: قرآن وصلاة
 
 تطبيق أندرويد مجاني (Capacitor): مواقيت صلاة، قرآن، أذكار، ختمة عائلية، أدعية للمتوفين.
 
@@ -6,8 +6,8 @@
 - مشروع الأندرويد: `android/` ، صور وبيانات المتجر: `store/`
 - الرفع على فرع `main` في GitHub بيبني نسخة تجربة APK تلقائيًا (تبويب Actions)
 - نفس الرفع بينشر نسخة ويب للآيفون على GitHub Pages (Settings، Pages، Source: GitHub Actions)
-- نسخة المتجر AAB محتاجة سرّين في GitHub: `KEYSTORE_B64` و `KEYSTORE_PASSWORD`، واسم المفتاح `sabeel`
-- `app.sabeel.waqf` هو معرّف التطبيق، وما ينفعش يتغير بعد أول نشر
+- نسخة المتجر AAB محتاجة سرّين في GitHub: `KEYSTORE_PASSWORD` و `KEYSTORE_B64`، واسم المفتاح `ilaf`. خطوات عمل المفتاح والرفع في `store/google-play-steps.md`
+- `app.ilaf.quran` هو معرّف التطبيق، وما ينفعش يتغير بعد أول نشر
 
 ## المصادر
 - نص القرآن: مصحف حفص، مجمع الملك فهد، عبر Quranpedia.net (نسخة 2026-09-30). حدود الصفحات والأجزاء: quran-meta (MIT)
