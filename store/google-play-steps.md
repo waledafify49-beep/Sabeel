@@ -23,7 +23,7 @@
 - وافق على **Play App Signing** لما يسألك (جوجل بتحفظ مفتاح التوقيع النهائي، ومفتاحك ده للرفع بس).
 
 ## 4. إجابات صفحة App content
-- **Privacy policy:** https://waledafify49-beep.github.io/sabeel/privacy.html
+- **Privacy policy:** https://waledafify49-beep.github.io/Sabeel/privacy.html
 - **Ads:** No, my app does not contain ads.
 - **App access:** All functionality is available without special access.
 - **Content rating** (الاستبيان): التصنيف Reference, News, or Educational. كل الأسئلة No: مفيش عنف ولا محتوى جنسي ولا ألفاظ ولا مخدرات ولا قمار، ومفيش تواصل بين المستخدمين، ومفيش مشاركة للموقع، ومفيش شراء جوه التطبيق. المتوقع: مناسب لكل الأعمار.
