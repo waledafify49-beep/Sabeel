@@ -24,7 +24,10 @@ const PN=['الفجر','الظهر','العصر','المغرب','العشاء'],
 function times(off=0){ // مواقيت يوم المدينة المختارة
   const c=city(),d=new Date(Date.now()+off*864e5);
   const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:c[3],year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).map(x=>[x.type,+x.value]));
-  const t=new adhan.PrayerTimes(new adhan.Coordinates(c[1],c[2]),new Date(p.year,p.month-1,p.day),adhan.CalculationMethod[c[4]]());
+  const m=adhan.CalculationMethod[c[4]]();
+  if(c[5]==='مصر')m.methodAdjustments.dhuhr=0; // زي جدول الهيئة المصرية العامة للمساحة
+  if(c[4]==='UmmAlQura'&&new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{timeZone:c[3],month:'numeric'}).format(d)==='9')m.ishaInterval=120; // تقويم أم القرى: العشاء بعد المغرب بساعتين في رمضان
+  const t=new adhan.PrayerTimes(new adhan.Coordinates(c[1],c[2]),new Date(p.year,p.month-1,p.day),m);
   return {sunrise:t.sunrise,list:PK.map((k,i)=>({n:PN[i],t:t[k]}))};
 }
 const hm=d=>new Intl.DateTimeFormat('ar-EG',{timeZone:city()[3],hour:'numeric',minute:'2-digit',hour12:true}).format(d);
